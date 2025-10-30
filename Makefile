@@ -27,6 +27,7 @@ SRC += $(filter-out $(EMBED_DIR)/lib/%.c,$(wildcard $(EMBED_DIR)/*/*/*.c))
 OBJ := $(SRC:.c=.o)
 
 SRC_QSTR += $(PORT_DIR)/csrc/modsocket.c
+SRC_QSTR += $(EMBED_DIR)/extmod/modselect.c
 
 
 all: $(PROG)

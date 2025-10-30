@@ -92,7 +92,7 @@ typedef long mp_off_t;
 
 // Requires shared/readline/readline.h, don't bother as we have no input.
 #define MICROPY_PY_BUILTINS_INPUT               (0)
-#define MICROPY_PY_BUILTINS_OPEN                (0)
+#define MICROPY_PY_BUILTINS_OPEN                (1)
 
 // Requires MICROPY_EVENT_POLL_HOOK, don't bother as we have no pollable objects.
 #define MICROPY_PY_SELECT                       (1)
@@ -104,7 +104,7 @@ typedef long mp_off_t;
 
 // Enable socket
 #define MICROPY_PY_SOCKET                       (1)
-#define MICROPY_PY_IO                            (0)
+#define MICROPY_PY_IO                            (1)
 
 // On by default and works in this configuration, but disable it to avoid a
 // linker error if you don't include extmod/moductypes.c in the build.
@@ -114,9 +114,9 @@ typedef long mp_off_t;
 #define MICROPY_ENABLE_FINALISER    (1)
 #define MICROPY_VFS                 (0)
 #define MICROPY_READER_VFS          (0)
-#define MICROPY_HELPER_LEXER_UNIX   (1)
+#define MICROPY_HELPER_LEXER_UNIX   (0)
 #define MICROPY_VFS_POSIX           (0)
-#define MICROPY_READER_POSIX        (1)
+#define MICROPY_READER_POSIX        (0)
 
 // Allow overriding builtins
 #define MICROPY_CAN_OVERRIDE_BUILTINS (1)
@@ -127,7 +127,7 @@ typedef long mp_off_t;
 
 // Can be enabled once either shared/runtime/sys_stdio_mphal.c or
 // extmod/vfs_posix_file.c is included in the build.
-#define MICROPY_PY_SYS_STDFILES                 (0)
+#define MICROPY_PY_SYS_STDFILES                 (1)
 
 // Can be enabled if you provide an implementation of
 // mp_hal_set_interrupt_char() in mphal.c.

@@ -30,7 +30,7 @@ except:
 try:
     import posix
 except:
-    import os as posix
+    posix = None
 
 # import types
 #
@@ -62,7 +62,9 @@ if sys.platform in ("asm.js", "wasm", "wasi"):
 else:
     def parser(path_url):
         global __import__
-        return posix.popen('future-fstrings-show "{}"'.format(path_url)).read()
+        if posix and hasattr(posix, "popen"):
+            return posix.popen('future-fstrings-show "{}"'.format(path_url)).read()
+        return open(path_url).read()
 
 
 def importer(name, *argv, **kw):

@@ -24,9 +24,11 @@ EMBED_EXTRA += \
 	shared/readline/readline.c \
 	shared/readline/readline.h \
 	extmod/vfs.h
+EMBED_EXTRA += extmod/modselect.c
 
 # include these in the QSTR search
 SRC_QSTR += $(PORT_ROOT)/csrc/modsocket.c
+SRC_QSTR += extmod/modselect.c
 
 
 # Freeze Python modules.

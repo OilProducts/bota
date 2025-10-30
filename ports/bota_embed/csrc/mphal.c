@@ -78,6 +78,15 @@ void mp_hal_stdout_tx_strn_cooked(const char *str, size_t len) {
     start_of_line = (len > 0 && (str[len-1] == '\n' || str[len-1] == '\r'));
 }
 
+int mp_hal_stdin_rx_chr(void) {
+    return getchar();
+}
+
+uintptr_t mp_hal_stdio_poll(uintptr_t flags) {
+    (void)flags;
+    return 0;
+}
+
 //#ifndef mp_hal_ticks_ms
 //mp_uint_t mp_hal_ticks_ms(void) {
 //#if (defined(_POSIX_TIMERS) && _POSIX_TIMERS > 0) && defined(_POSIX_MONOTONIC_CLOCK)

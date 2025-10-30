@@ -70,3 +70,7 @@ it in action:
 To rebuild after editing Python modules in `frozen/`, rerun `make` to
 regenerate the firmware image. If you add or remove files, also rerun
 `make init` so the frozen manifest is rebuilt.
+
+## TODO
+- Enable a bundled `select`/`uselect` provider so the frozen asyncio stack
+  can run without relying on the host libc.
