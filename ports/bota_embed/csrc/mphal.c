@@ -4,9 +4,15 @@
  */
 
 #include <stdio.h>
+
+// for mp_hal_ticks_ms
+#include <sys/time.h>
+
 #include "py/builtin.h"
 #include "py/compile.h"
 #include "py/mperrno.h"
+#include "py/mphal.h"
+
 
 #if !MICROPY_VFS
 
@@ -26,7 +32,7 @@ MP_DEFINE_CONST_FUN_OBJ_KW(mp_builtin_open_obj, 1, mp_builtin_open);
 
 #endif
 
-#if MICROPY_PY_UASYNCIO
+#if MICROPY_PY_ASYNCIO_TICKS
 
 mp_uint_t mp_hal_ticks_ms(void) {
     return 0;
@@ -71,3 +77,17 @@ void mp_hal_stdout_tx_strn_cooked(const char *str, size_t len) {
     printf("%.*s", (int)len, str);
     start_of_line = (len > 0 && (str[len-1] == '\n' || str[len-1] == '\r'));
 }
+
+//#ifndef mp_hal_ticks_ms
+//mp_uint_t mp_hal_ticks_ms(void) {
+//#if (defined(_POSIX_TIMERS) && _POSIX_TIMERS > 0) && defined(_POSIX_MONOTONIC_CLOCK)
+//    struct timespec tv;
+//    clock_gettime(CLOCK_MONOTONIC, &tv);
+//    return tv.tv_sec * 1000 + tv.tv_nsec / 1000000;
+//#else
+//    struct timeval tv;
+//    gettimeofday(&tv, NULL);
+//    return tv.tv_sec * 1000 + tv.tv_usec / 1000;
+//#endif
+//}
+//#endif

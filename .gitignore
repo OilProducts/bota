@@ -1,0 +1,19 @@
+# Build artefacts
+build/
+build-embed/
+micropython_embed/
+*.o
+embed
+embed.stripped
+
+# Python cache
+__pycache__/
+
+# Virtual environments
+venv/
+
+# External dependencies
+third_party/micropython
+
+# IDE metadata
+.idea/
